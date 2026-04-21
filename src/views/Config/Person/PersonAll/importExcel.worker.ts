@@ -18,34 +18,53 @@ globalThis.onmessage = async (e: MessageEvent<WorkerMessage>) => {
     switch (e.data.type) {
         case 'start':
         {
-            const fileData = e.data.data
-            const templateData = e.data.templateData
+            try {
+                const fileData = e.data.data
+                const templateData = e.data.templateData
 
-            const workBook = XLSX.read(fileData, { type: 'binary', cellDates: true })
-            const workSheet = workBook.Sheets[workBook.SheetNames[0]]
-            const excelData: object[] = XLSX.utils.sheet_to_json(workSheet)
+                const workBook = XLSX.read(fileData, { type: 'array', cellDates: true })
+                const workSheet = workBook.Sheets[workBook.SheetNames[0]]
+                const excelData: object[] = XLSX.utils.sheet_to_json(workSheet)
 
-            const templateWorkBook = XLSX.read(templateData, { type: 'array', cellDates: true })
-            const templateWorkSheet = templateWorkBook.Sheets[templateWorkBook.SheetNames[0]]
-            const templateExcelData: object[] = XLSX.utils.sheet_to_json(templateWorkSheet)
+                const templateWorkBook = XLSX.read(templateData, { type: 'array', cellDates: true })
+                const templateWorkSheet = templateWorkBook.Sheets[templateWorkBook.SheetNames[0]]
+                const templateExcelData: object[] = XLSX.utils.sheet_to_json(templateWorkSheet)
 
-            const templateHeader = Object.keys(templateExcelData[0])
-            const header = Object.keys(excelData[0])
+                // 检查数据是否为空
+                if (!excelData || excelData.length === 0) {
+                    globalThis.postMessage({
+                        type: 'error',
+                        data: null,
+                        message: 'Excel文件为空或格式不正确',
+                    })
+                    return
+                }
 
-            if (!headersEqual(templateHeader, header)) {
+                const templateHeader = Object.keys(templateExcelData[0])
+                const header = Object.keys(excelData[0])
+
+                if (!headersEqual(templateHeader, header)) {
+                    globalThis.postMessage({
+                        type: 'error',
+                        data: null,
+                        message: 'not right template',
+                    })
+                    return
+                }
+                allData = addOtherInfo(excelData)
+                globalThis.postMessage({
+                    type: 'done',
+                    data: allData,
+                    message: '读取完成',
+                })
+            } catch (error: any) {
+                console.error('Excel解析错误:', error)
                 globalThis.postMessage({
                     type: 'error',
                     data: null,
-                    message: 'not right template',
+                    message: `Excel解析失败: ${error.message || '未知错误'}`,
                 })
-                return
             }
-            allData = addOtherInfo(excelData)
-            globalThis.postMessage({
-                type: 'done',
-                data: allData,
-                message: '读取完成',
-            })
             break
         }
         default:

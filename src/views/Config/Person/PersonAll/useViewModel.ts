@@ -10,7 +10,8 @@ import { loadingKey } from '@/components/Loading'
 import i18n from '@/locales/i18n'
 import useStore from '@/store'
 import { addOtherInfo } from '@/utils'
-import { readFileBinary, readLocalFileAsArraybuffer } from '@/utils/file'
+import { importExcelFile } from '@/utils/excelImport'
+import { readFileAsArrayBuffer, readLocalFileAsArraybuffer } from '@/utils/file'
 import { tableColumns } from './columns'
 import ImportExcelWorker from './importExcel.worker?worker'
 
@@ -51,7 +52,7 @@ export function useViewModel({ exportInputFileRef }: { exportInputFileRef: Ref<H
         }
     }
     /// 开始导入
-    async function startWorker(data: string) {
+    async function startWorker(data: ArrayBuffer) {
         loading?.show()
         getExcelTemplateContent()
         sendWorkerMessage({ type: 'start', data, templateData: await getExcelTemplateContent() })
@@ -60,41 +61,95 @@ export function useViewModel({ exportInputFileRef }: { exportInputFileRef: Ref<H
      * 获取用户数据
      */
     async function handleFileChange(e: Event) {
-        if (worker) {
-            worker.onmessage = (e) => {
-                if (e.data.type === 'done') {
-                    personConfig.resetPerson()
-                    personConfig.addNotPersonList(e.data.data)
-                    // 提示导入成功
-                    toast.open({
-                        message: t('error.importSuccess'),
-                        type: 'success',
-                        position: 'top-right',
-                    })
-                    // 导入成功后清空file input
-                    clearFileInput()
-                }
-                if (e.data.type === 'error') {
-                    if (e.data.message === 'not right template') {
-                        toast.open({
-                            message: t('error.excelFileError'),
-                            type: 'error',
-                            position: 'top-right',
-                        })
-                        return
-                    }
-                    toast.open({
-                        message: e.data.message || t('error.importFail'),
-                        type: 'error',
-                        position: 'top-right',
-                    })
-                    // toast.warning(e.data.message || '导入错误')
-                }
-                loading?.hide()
-            }
+        const file = ((e.target as HTMLInputElement).files as FileList)[0]
+        if (!file) return
+        
+        // 检查文件类型
+        if (!file.name.match(/\.(xlsx|xls)$/i)) {
+            toast.open({
+                message: t('error.fileTypeError'),
+                type: 'error',
+                position: 'top-right',
+            })
+            return
         }
-        const dataBinary = await readFileBinary(((e.target as HTMLInputElement).files as FileList)[0]!)
-        startWorker(dataBinary)
+        
+        loading?.show()
+        
+        try {
+            // 方法1：使用简单的导入函数（不使用Worker）
+            const excelData = await importExcelFile(file)
+            
+            // 验证数据
+            if (!excelData || excelData.length === 0) {
+                throw new Error('Excel文件为空或格式不正确')
+            }
+            
+            // 重置并添加人员数据
+            personConfig.resetPerson()
+            personConfig.addNotPersonList(excelData)
+            
+            // 提示导入成功
+            toast.open({
+                message: t('error.importSuccess'),
+                type: 'success',
+                position: 'top-right',
+            })
+            
+            // 导入成功后清空file input
+            clearFileInput()
+        } catch (error: any) {
+            console.error('Excel导入错误:', error)
+            
+            // 尝试使用Worker方法作为备用
+            if (worker) {
+                try {
+                    worker.onmessage = (e) => {
+                        if (e.data.type === 'done') {
+                            personConfig.resetPerson()
+                            personConfig.addNotPersonList(e.data.data)
+                            toast.open({
+                                message: t('error.importSuccess'),
+                                type: 'success',
+                                position: 'top-right',
+                            })
+                            clearFileInput()
+                        }
+                        if (e.data.type === 'error') {
+                            if (e.data.message === 'not right template') {
+                                toast.open({
+                                    message: t('error.excelFileError'),
+                                    type: 'error',
+                                    position: 'top-right',
+                                })
+                                return
+                            }
+                            toast.open({
+                                message: e.data.message || t('error.importFail'),
+                                type: 'error',
+                                position: 'top-right',
+                            })
+                        }
+                        loading?.hide()
+                    }
+                    
+                    const arrayBuffer = await readFileAsArrayBuffer(file)
+                    startWorker(arrayBuffer)
+                    return
+                } catch (workerError) {
+                    console.error('Worker导入也失败:', workerError)
+                }
+            }
+            
+            // 两种方法都失败
+            toast.open({
+                message: `导入失败: ${error.message || '请检查Excel文件格式'}`,
+                type: 'error',
+                position: 'top-right',
+            })
+        } finally {
+            loading?.hide()
+        }
     }
     // 清空file input
     function clearFileInput() {

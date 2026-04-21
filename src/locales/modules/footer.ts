@@ -1,6 +1,6 @@
 export const footerEn = {
     'self-reflection': 'Turn inward and examine yourself when you encounter difficulties in life.',
-    'thiefEasy': 'Thief difficult mountain thief easily, breaking heart.',
+    'thiefEasy': 'It is easier to defeat external enemies than the enemy within.',
 }
 
 export const footerZhCn = {

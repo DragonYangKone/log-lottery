@@ -12,7 +12,7 @@ export const dataEn = {
     operation: 'Operation',
     delete: 'Delete',
     removePerson: 'Remove the Person',
-    defaultTitle: 'The Prelude to the Six Ministries of the Ming Dynasty Cabinet',
+    defaultTitle: 'Monthly Lucky Draw Of CORE+',
     xlsxName: 'personListTemplate-en.xlsx',
     readmeName: 'readme-en.md',
 }

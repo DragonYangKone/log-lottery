@@ -17,13 +17,13 @@ export const useGlobalConfig = defineStore('global', {
                 theme: {
                     name: 'dracula',
                     detail: { primary: '#0f5fd3' },
-                    cardColor: '#ff79c6',
+                    cardColor: '#1450F5',
                     cardWidth: 140,
                     cardHeight: 200,
                     textColor: '#00000000',
-                    luckyCardColor: '#ECB1AC',
+                    luckyCardColor: '#ff5f28',
                     textSize: 30,
-                    patternColor: '#1b66c9',
+                    patternColor: '#1ed273',  //  
                     patternList: defaultPatternList as number[],
                     background: {}, // 背景颜色或图片
                     font: '微软雅黑',
@@ -297,13 +297,13 @@ export const useGlobalConfig = defineStore('global', {
                 theme: {
                     name: 'dracula',
                     detail: { primary: '#0f5fd3' },
-                    cardColor: '#ff79c6',
+                    cardColor: '#1450F5',
                     cardWidth: 140,
                     cardHeight: 200,
                     textColor: '#00000000',
-                    luckyCardColor: '#ECB1AC',
+                    luckyCardColor: '#ff5f28',
                     textSize: 30,
-                    patternColor: '#1b66c9',
+                    patternColor: '#1ed273',
                     patternList: defaultPatternList as number[],
                     background: {}, // 背景颜色或图片
                     font: '微软雅黑',

@@ -70,31 +70,47 @@ function skip(path: string) {
     </ul>
     <router-view class="flex-1 mt-5" />
   </div>
+
+
   <footer class="p-10 rounded footer footer-center bg-base-200 h-70 flex flex-col gap-4 text-base-content">
+
+    <!-- 谚语 -->
     <nav class="grid grid-flow-col gap-4">
       <a class="cursor-pointer link link-hover text-inherit" target="_blank" href="https://1kw20.fun">{{ t('footer.self-reflection') }}</a>
     </nav>
     <nav>
       <a class="cursor-pointer link link-hover text-inherit" target="_blank" href="https://1kw20.fun">{{ t('footer.thiefEasy') }}</a>
     </nav>
-    <nav>
-      <div class="grid grid-flow-col gap-4">
-        <a href="https://github.com/LOG1997/log-lottery" target="_blank" class="cursor-pointer text-inherit">
-          <svg-icon name="github" />
-        </a>
-        <a href="https://twitter.com/TaborSwift" target="_blank" class="cursor-pointer "><svg-icon name="twitter" /></a>
-        <a href="https://www.instagram.com/log.z1997/" target="_blank" class="cursor-pointer ">
-          <svg-icon name="instagram" />
-        </a>
-      </div>
-    </nav>
+  
+    <!-- 第三方连接 -->
+    <!-- <nav>   学到了nav组件:<nav> 是 HTML5 的导航容器标签，在 Vue 组件里用它，只是正常写 HTML，Vue 不会对它做特殊处理。
+            <div class="grid grid-flow-col gap-4">
+              <a href="https://github.com/LOG1997/log-lottery" target="_blank" class="cursor-pointer text-inherit">
+                <svg-icon name="github" />
+              </a>
+              <a href="https://twitter.com/TaborSwift" target="_blank" class="cursor-pointer ">
+                <svg-icon name="twitter" /></a>
+              <a href="https://www.instagram.com/log.z1997/" target="_blank" class="cursor-pointer ">
+                <svg-icon name="instagram" />
+              </a>
+            </div>
+        </nav> -->
+
+    <!-- 版权 -->
     <aside>
-      <a class="p-0 m-0 hover:text-primary" href="https://beian.miit.gov.cn/" target="_blank">
-        蜀ICP备2021028666号
+      <a class="p-0 m-0 hover:text-primary" href="http://socsupplychain.konenet.com:6176/" 
+        target="_blank">Internal use within KONE. This is a test version.
       </a>
-      <p>Copyright © {{ currentYear }} - All right reserved by <a class="link link-primary" href="https://github.com/LOG1997" target="_blank">log1997</a></p>
+      <!-- 蜀ICP备2021028666号 -->
+
+      <p>Copyright © {{ currentYear }} - All right reserved by <a class="link link-primary" 
+        href="http://socsupplychain.konenet.com:6176/"
+        target="_blank">KONE</a></p>
+        <!-- href="https://github.com/LOG1997" -->
     </aside>
+
   </footer>
+
 </template>
 
 <style scoped></style>
