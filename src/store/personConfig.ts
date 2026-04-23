@@ -121,6 +121,37 @@ export const usePersonConfig = defineStore('person', () => {
             )
         }
         personDb.deleteData('alreadyPersonList', person)
+        
+        // 更新奖品计数 - 减少已使用人数
+        updatePrizeCountAfterRemoval(person)
+    }
+    
+    // 更新奖品计数（当从已中奖列表删除人员时）
+    function updatePrizeCountAfterRemoval(person: IPersonConfig) {
+        const prizeConfig = usePrizeConfig()
+        
+        // 遍历人员的奖品ID，减少对应奖品的计数
+        if (person.prizeId && person.prizeId.length > 0) {
+            person.prizeId.forEach((prizeId: string) => {
+                const prize = prizeConfig.getPrizeConfigById(prizeId)
+                if (prize) {
+                    // 减少已使用计数
+                    prize.isUsedCount = Math.max(0, prize.isUsedCount - 1)
+                    
+                    // 如果计数减少到0，重置使用状态
+                    if (prize.isUsedCount <= 0) {
+                        prize.isUsed = false
+                        prize.isUsedCount = 0
+                    } else if (prize.isUsedCount < prize.count) {
+                        // 如果计数小于总数，标记为未用完
+                        prize.isUsed = false
+                    }
+                    
+                    // 更新奖品配置
+                    prizeConfig.updatePrizeConfig(prize)
+                }
+            })
+        }
     }
     // 删除指定人员
     function deletePerson(person: IPersonConfig) {
@@ -162,6 +193,10 @@ export const usePersonConfig = defineStore('person', () => {
         personDb.deleteAll('allPersonList')
         personDb.setAllData('allPersonList', allPersonListRaw)
         personDb.deleteAll('alreadyPersonList')
+        
+        // 重置所有奖品的已使用计数
+        const prizeConfig = usePrizeConfig()
+        prizeConfig.resetAllPrizeCounts()
     }
     function setDefaultPersonList() {
         personConfig.value.allPersonList = defaultPersonList.map((item: any) => {

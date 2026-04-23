@@ -136,17 +136,18 @@
         }
     }
 
+    // // rgb(217, 176, 255);
     .btn-neon {
-        --glow-color: rgb(217, 176, 255);
+        --glow-color: rgb(255, 160, 35);
         --glow-spread-color: rgba(191, 123, 255, 0.781);
         --enhanced-glow-color: rgb(231, 206, 255);
-        --btn-color: rgb(100, 61, 136);
+        --btn-color: rgb(255, 160, 35); //  rgb(100, 61, 136)；
         -webkit-animation: pulsate-fwd 0.9s ease-in-out infinite both;
         animation: pulsate-fwd 0.9s ease-in-out infinite both;
         cursor: pointer;
         border: .25em solid var(--glow-color);
         padding: 1em 3em;
-        color: var(--glow-color);
+        color: rgb(100, 61, 136);
         font-size: 15px;
         font-weight: bold;
         background-color: var(--btn-color);
@@ -176,7 +177,7 @@
         }
 
         &:hover {
-            color: var(--btn-color);
+            color:  var(--glow-spread-color); // --btn-color
             background-color: var(--glow-color);
             box-shadow: 0 0 1em .25em var(--glow-color),
                 0 0 4em 2em var(--glow-spread-color),

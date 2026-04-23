@@ -13,29 +13,29 @@ export const useGlobalConfig = defineStore('global', {
                 topTitle: i18n.global.t('data.defaultTitle'),
                 language: browserLanguage,
                 definiteTime: null as number | null,
-                winMusic: false,
+                winMusic: true,
                 theme: {
                     name: 'dracula',
-                    detail: { primary: '#0f5fd3' },
-                    cardColor: '#1450F5',
+                    detail: { primary: '#1450f5' },
+                    cardColor: '#1450f5',
                     cardWidth: 140,
                     cardHeight: 200,
                     textColor: '#00000000',
-                    luckyCardColor: '#ff5f28',
+                    luckyCardColor: '#ffa023',
                     textSize: 30,
-                    patternColor: '#1ed273',  //  
+                    patternColor: '#ffa023',  //  
                     patternList: defaultPatternList as number[],
                     background: {}, // 背景颜色或图片
-                    font: '微软雅黑',
-                    titleFont: '微软雅黑',
-                    titleFontSyncGlobal: true,
+                    font: 'Inter',
+                    titleFont: 'Inter-SemiBold',
+                    titleFontSyncGlobal: false,
                 },
                 musicList: defaultMusicList as IMusic[],
                 imageList: defaultImageList as IImage[],
             },
             currentMusic: {
                 item: defaultMusicList[0] as IMusic,
-                paused: true,
+                paused: false,
             },
         }
     },
@@ -288,7 +288,7 @@ export const useGlobalConfig = defineStore('global', {
         reset() {
             this.globalConfig = {
                 rowCount: 17,
-                winMusic: false,
+                winMusic: true,
                 isSHowPrizeList: true,
                 isShowAvatar: false,
                 topTitle: i18n.global.t('data.defaultTitle'),
@@ -296,26 +296,26 @@ export const useGlobalConfig = defineStore('global', {
                 definiteTime: null,
                 theme: {
                     name: 'dracula',
-                    detail: { primary: '#0f5fd3' },
-                    cardColor: '#1450F5',
+                    detail: { primary: '#1450f5' },
+                    cardColor: '#1450f5',
                     cardWidth: 140,
                     cardHeight: 200,
                     textColor: '#00000000',
-                    luckyCardColor: '#ff5f28',
+                    luckyCardColor: '#ffa023',
                     textSize: 30,
-                    patternColor: '#1ed273',
+                    patternColor: '#ffa023',
                     patternList: defaultPatternList as number[],
                     background: {}, // 背景颜色或图片
-                    font: '微软雅黑',
-                    titleFont: '微软雅黑',
-                    titleFontSyncGlobal: true,
+                    font: 'Inter',
+                    titleFont: 'Inter-SemiBold',
+                    titleFontSyncGlobal: false,
                 },
                 musicList: defaultMusicList as IMusic[],
                 imageList: defaultImageList as IImage[],
             }
             this.currentMusic = {
                 item: defaultMusicList[0],
-                paused: true,
+                paused: false,
             }
         },
     },

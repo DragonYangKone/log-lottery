@@ -13,6 +13,7 @@ import App from './App.vue'
 import './style.css'
 import './style/markdown.css'
 import './style/style.scss'
+import './style/dracula-override.css'
 // 全局svg组件
 import 'virtual:svg-icons-register'
 

@@ -76,7 +76,8 @@ const limitType = '.xlsx,.xls'
                   :accept="limitType" @change="handleFileChange"
                 >
 
-                <span class="btn btn-primary btn-sm">{{ t('button.importData') }}</span>
+                <span class="no-underline btn btn-secondary btn-sm">{{ t('button.importData') }}</span>
+                <!-- btn btn-primary btn-sm -->
               </div>
             </label>
           </div>

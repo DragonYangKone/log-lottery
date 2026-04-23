@@ -1,7 +1,7 @@
 <script setup lang='ts'>
 import type { IPrizeConfig } from '@/types/storeType'
 import { ref, watch } from 'vue'
-import defaultPrizeImage from '@/assets/images/龙.png'
+import defaultPrizeImage from '@/assets/images/horse.2.png'
 import { useGsap } from './useGsap'
 
 const props = defineProps<{

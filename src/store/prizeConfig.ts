@@ -73,17 +73,26 @@ export const usePrizeConfig = defineStore('prize', {
         // 更新奖项数据
         updatePrizeConfig(prizeConfigItem: IPrizeConfig) {
             const prizeListLength = this.prizeConfig.prizeList.length
-            if (prizeConfigItem.isUsed && prizeListLength) {
-                for (let i = 0; i < prizeListLength; i++) {
-                    if (!this.prizeConfig.prizeList[i].isUsed) {
-                        this.setCurrentPrize(this.prizeConfig.prizeList[i])
-                        break
+            
+            // 找到并更新对应的奖品
+            for (let i = 0; i < prizeListLength; i++) {
+                if (this.prizeConfig.prizeList[i].id === prizeConfigItem.id) {
+                    // 更新奖品数据
+                    this.prizeConfig.prizeList[i] = { ...this.prizeConfig.prizeList[i], ...prizeConfigItem }
+                    
+                    // 如果当前奖品已用完，切换到下一个未使用的奖品
+                    if (prizeConfigItem.isUsed && prizeConfigItem.isUsedCount >= prizeConfigItem.count) {
+                        for (let j = 0; j < prizeListLength; j++) {
+                            if (!this.prizeConfig.prizeList[j].isUsed) {
+                                this.setCurrentPrize(this.prizeConfig.prizeList[j])
+                                break
+                            }
+                        }
                     }
+                    break
                 }
             }
-            else {
-                return
-            }
+            
             this.resetTemporaryPrize()
         },
         // 删除全部奖项
@@ -161,6 +170,17 @@ export const usePrizeConfig = defineStore('prize', {
                     isUsed: false,
                     frequency: 1,
                 } as IPrizeConfig,
+            }
+        },
+        // 重置所有奖品的已使用计数
+        resetAllPrizeCounts() {
+            this.prizeConfig.prizeList.forEach(prize => {
+                prize.isUsedCount = 0
+                prize.isUsed = false
+            })
+            // 设置第一个奖品为当前奖品
+            if (this.prizeConfig.prizeList.length > 0) {
+                this.setCurrentPrize(this.prizeConfig.prizeList[0])
             }
         },
     },

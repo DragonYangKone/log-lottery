@@ -1,0 +1,54 @@
+/* 强制覆盖dracula主题的背景色和主色调 */
+:root[data-theme="dracula"] {
+  --b1: #1e1e2e !important;  /* 基础背景色 */
+  --b2: #282a36 !important;  /* 次要背景色 */
+  --b3: #44475a !important;  /* 三级背景色 */
+  --bc: #f8f8f2 !important;  /* 基础文字颜色 */
+  
+  /** 	简写变量名 */
+  --p: #ffa023  !important;   /* 主要颜色 - 修改为RGB(255, 160, 35) ffa023 */
+  --pf: #ff8c00 !important;   /* 主要颜色 - 聚焦（稍深的橙色） */
+  --pc: #ffa023 !important;   /* 主要文字颜色 */
+  /* 完整变量名 */
+  --color-primary: #1450f5 !important;
+  --color-primary-content: #1450f5 !important;
+
+  --s: #50fa7b !important;    /* 次要颜色 */
+  --sf: #8be9fd !important;   /* 次要颜色 - 聚焦 */
+  --sc: #282a36 !important;   /* 次要文字颜色 */
+  /* 完整变量名 */
+  --color-secondary:#ff8c00 !important;
+
+  --a: #ffb86c !important;    /* 强调色 */
+  --af: #ff79c6 !important;   /* 强调色 - 聚焦 */
+  --ac: #282a36 !important;   /* 强调文字颜色 */
+/* 完整变量名 */
+  --color-accent: #ff8c00;
+
+  --n: #44475a !important;    /* 中性色 */
+  --nf: #6272a4 !important;    /* 中性色 - 聚焦 */
+  --nc: #f8f8f2 !important;    /* 中性文字颜色 */
+  --b: #1e1e2e !important;     /* 基础色 */
+  --in: #8be9fd !important;   /* 信息色 */
+  --su: #50fa7b !important;   /* 成功色 */
+  --wa: #ffb86c !important;   /* 警告色 */
+  --er: #ff5555 !important;    /* 错误色 */
+}
+
+/* 确保body背景色也被覆盖 */
+body[data-theme="dracula"],
+html[data-theme="dracula"] {
+  background-color: var(--b1) !important;
+}
+
+/* 覆盖DaisyUI的组件背景色 */
+.bg-base-100[data-theme="dracula"],
+.bg-base-200[data-theme="dracula"],
+.bg-base-300[data-theme="dracula"] {
+  background-color: var(--b1) !important;
+}
+
+/* 抽奖页面背景覆盖 */
+#app[data-theme="dracula"] {
+  background-color: var(--b1) !important;
+}
