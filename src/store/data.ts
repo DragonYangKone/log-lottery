@@ -105,7 +105,7 @@ export const defaultMusicList = [
 export const defaultPrizeList = <IPrizeConfig[]>[
     {
         id: '001',
-        name: '1st Lucky',
+        name: '1st Lucky Draw',
         sort: 1,
         isAll: false,
         count: 5,
@@ -126,7 +126,7 @@ export const defaultPrizeList = <IPrizeConfig[]>[
     },
     {
         id: '002',
-        name: '2nd Lucky',
+        name: '2nd Lucky Draw',
         sort: 2,
         isAll: false,
         count: 5,
